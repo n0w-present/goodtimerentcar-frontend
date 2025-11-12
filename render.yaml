@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: goodtimerentcar-frontend
+    env: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./build
+    envVars:
+      - key: REACT_APP_TOSS_CLIENT_KEY
+        value: test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm
+      - key: REACT_APP_API_URL
+        value: http://localhost:8000/api
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
