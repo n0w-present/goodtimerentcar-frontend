@@ -1,46 +1,148 @@
-# Getting Started with Create React App
+# 렌트카 예약 시스템 - Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React + TypeScript로 구현된 렌트카 예약 시스템의 고객용 웹 애플리케이션입니다.
 
-## Available Scripts
+## 기술 스택
 
-In the project directory, you can run:
+- **React** 19.1.1
+- **TypeScript**
+- **Tailwind CSS** 4.1.12
+- **React Router DOM** 7.8.2
+- **Zustand** (상태 관리)
+- **Axios** (HTTP 클라이언트)
+- **React Query** (@tanstack/react-query) (서버 상태 관리)
 
-### `npm start`
+## 주요 기능
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+### ✅ 구현 완료
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+1. **캘린더 기반 날짜/시간 선택**
+   - 직관적인 캘린더 UI
+   - 시간 단위 선택 가능
+   - 과거 날짜 선택 방지
+   - 최소 대여 시간 검증 (1시간)
 
-### `npm test`
+2. **차량 검색 및 목록**
+   - 선택한 기간 내 예약 가능한 차량 표시
+   - 차량 상세 정보 모달
+   - 차량별 가격 정보 (시간당/일일)
+   - 차량 사양 및 옵션 표시
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+3. **예약 정보 입력**
+   - 예약자 정보 입력 폼
+   - 실시간 유효성 검사
+   - 자동 포맷팅 (전화번호, 운전면허번호)
 
-### `npm run build`
+4. **결제 및 완료**
+   - 예약 정보 요약
+   - 금액 계산 (부가세 포함)
+   - 예약 완료 페이지
+   - 예약 확인서 출력
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 🔄 향후 구현 예정
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- Toss Payments 실제 연동
+- 백엔드 API 연동
+- React Query를 통한 서버 데이터 캐싱
+- 예약 내역 조회
+- Google OAuth 로그인
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 프로젝트 구조
 
-### `npm run eject`
+```
+frontend/
+├── public/
+├── src/
+│   ├── api/              # API 클라이언트 및 함수
+│   ├── components/       # 재사용 가능한 컴포넌트
+│   │   ├── calendar/
+│   │   ├── vehicle/
+│   │   ├── reservation/
+│   │   └── payment/
+│   ├── pages/            # 페이지 컴포넌트
+│   ├── stores/           # Zustand 스토어
+│   ├── types/            # TypeScript 타입 정의
+│   ├── utils/            # 유틸리티 함수
+│   └── App.tsx
+└── package.json
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+## 시작하기
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 1. 의존성 설치
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```bash
+npm install
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+### 2. 환경 변수 설정
 
-## Learn More
+`.env.example` 파일을 `.env`로 복사하고 필요한 값을 설정하세요.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+cp .env.example .env
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### 3. 개발 서버 실행
+
+```bash
+npm start
+```
+
+브라우저에서 [http://localhost:3000](http://localhost:3000)으로 접속합니다.
+
+### 4. 빌드
+
+```bash
+npm run build
+```
+
+## 사용 가능한 스크립트
+
+- `npm start` - 개발 서버 시작
+- `npm run build` - 프로덕션 빌드
+- `npm test` - 테스트 실행
+- `npm run eject` - CRA 설정 추출 (주의: 되돌릴 수 없음)
+
+## 주요 화면
+
+### 1. 메인 화면 (/)
+- 캘린더를 통한 대여 시작/종료 날짜 선택
+- 시간 선택 (시간 단위)
+- 입력 값 검증
+- 차량 검색
+
+### 2. 차량 목록 화면 (/vehicles)
+- 예약 가능한 차량 목록
+- 차량 상세 정보 모달
+- 차량 선택
+- 예상 금액 표시
+
+### 3. 예약 정보 입력 화면 (/checkout)
+- 예약자 정보 입력 폼
+- 예약 정보 요약
+- 금액 계산
+- 결제 진행 (현재 Mock)
+
+### 4. 예약 완료 화면 (/success)
+- 예약 번호 발급
+- 예약 상세 정보
+- 예약 확인서 출력
+- 신규 예약 시작
+
+## 검증 규칙
+
+### 날짜/시간
+- 과거 날짜 선택 불가
+- 시작 시간 < 종료 시간
+- 최소 대여 시간: 1시간
+
+### 예약자 정보
+- **이름**: 한글/영문 2자 이상
+- **이메일**: 유효한 이메일 형식
+- **전화번호**: 010-XXXX-XXXX 형식
+- **운전면허번호**: XX-XX-XXXXXX-XX 형식
+
+## 문의
+
+문제가 발생하거나 질문이 있으시면 이슈를 등록해주세요.
